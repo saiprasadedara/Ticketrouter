@@ -16,12 +16,14 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  
   backend-ci:
     name: Backend validation
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-              - name: Download production model release
+
+      - name: Download production model release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -64,6 +66,7 @@ jobs:
           assert app.title == "TicketRouter API"
           print("Backend imports successfully.")
           PY
+
 
   frontend-ci:
     name: Frontend validation
